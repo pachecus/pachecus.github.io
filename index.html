@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juan Pacheco · Portfolio</title>
+<script>
+  // Antes de pintar: tema guardado o, si no hay, el del sistema
+  (function () {
+    var t; try { t = localStorage.getItem("tema"); } catch (e) {}
+    document.documentElement.dataset.tema = t || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro");
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:dark;--f0:#0d1015;--f1:#141a23;--f2:#1c2430;--linea:#2c3645;--texto:#e7eaf0;--suave:#a3aec0;--menta:#6fd3b8;--azul:#82a9f4;--arena:#e2b877;--lila:#b4a0ee;--m:clamp(20px,4vw,72px)}
+  :root[data-tema=claro]{color-scheme:light;--f0:#f4f5f8;--f1:#ffffff;--f2:#e9ecf2;--linea:#d5dae4;--texto:#131821;--suave:#4f5a6d;--menta:#0d7159;--azul:#2755bd;--arena:#85560a;--lila:#6245bd}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:68px}
+  body{background:var(--f0);color:var(--texto);font:17px/1.6 Archivo,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+  .mono{font:13px/1.6 "JetBrains Mono",Consolas,monospace}
+
+  .barra{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;height:68px;padding:0 var(--m);background:var(--f0);border-bottom:1px solid var(--linea)}
+  .barra b{white-space:nowrap}
+  nav{display:flex;align-items:center;gap:28px;font-size:15px;color:var(--suave)}
+  nav a:hover{color:var(--texto)}
+  .tema{display:flex;padding:3px;border:1px solid var(--linea);border-radius:2px;background:var(--f1)}
+  .tema button{font:600 13px Archivo,Arial,sans-serif;padding:6px 14px;border:0;border-radius:2px;background:none;color:var(--suave);cursor:pointer}
+  .tema button[aria-pressed=true]{background:var(--texto);color:var(--f0)}
+
+  section{padding:clamp(56px,9vh,104px) var(--m)}
+  .portada{display:grid;grid-template-columns:7fr 5fr;gap:var(--m);align-items:center;min-height:calc(100svh - 68px)}
+  h1{font-size:clamp(52px,8.4vw,136px);line-height:.95;letter-spacing:-.03em;font-weight:750;font-stretch:108%}
+  .rol{margin-top:28px;font-size:clamp(20px,1.8vw,28px);font-weight:600}
+  .portada p{margin-top:10px;color:var(--suave);font-size:clamp(17px,1.3vw,20px);max-width:34em}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .boton{padding:12px 22px;border:1px solid var(--linea);border-radius:2px;font-weight:600;font-size:15px}
+  .boton:hover{border-color:var(--texto)}
+  .boton.lleno{background:var(--texto);border-color:var(--texto);color:var(--f0)}
+
+  .resumen{background:var(--f1);border:1px solid var(--linea);border-radius:2px}
+  .resumen div{padding:clamp(18px,2.6vh,30px) clamp(20px,2vw,34px);border-bottom:1px solid var(--linea)}
+  .resumen div:last-child{border:0}
+  .resumen dt{font-size:14px;font-weight:700;color:var(--c)}
+  .resumen dd{font-size:clamp(17px,1.4vw,22px);margin-top:4px}
+
+  h2{font-size:clamp(28px,3vw,44px);letter-spacing:-.02em;line-height:1.15}
+  .cabeza{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:8px 32px;margin-bottom:36px}
+  .cabeza p{color:var(--suave)}
+  .alterno{background:var(--f1);border-block:1px solid var(--linea)}
+
+  .destacados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.6vw,28px)}
+  .tarjeta{display:flex;flex-direction:column;gap:18px;padding:clamp(22px,2vw,34px);background:var(--f0);border:1px solid var(--linea);border-top:3px solid var(--c);border-radius:2px}
+  .estado{font-size:14px;font-weight:700;color:var(--c)}
+  h3{font-size:clamp(24px,2vw,32px);letter-spacing:-.02em;line-height:1.15}
+  .tarjeta>p{color:var(--suave)}
+  .muestra{flex:1;min-height:200px;background:var(--f1);border-radius:2px;border:1px solid var(--linea);display:grid;align-content:stretch;grid-auto-rows:1fr}
+  .muestra div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;padding:10px 16px;border-bottom:1px solid var(--linea)}
+  .muestra div:last-child{border:0}
+  .muestra span{color:var(--suave);font-size:14px}
+  .muestra.hueco{place-content:center;color:var(--suave);font-size:14px;grid-auto-rows:auto}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+  .stack li{background:var(--f2);border-radius:2px;padding:3px 10px;font-size:13px;font-weight:600}
+  .enlace{font-weight:700;color:var(--c)}
+  .enlace:hover{text-decoration:underline;text-underline-offset:4px}
+
+  .lista{list-style:none;border-top:1px solid var(--linea)}
+  .lista a{display:grid;grid-template-columns:3fr 6fr 3fr;gap:24px;align-items:center;padding:24px 8px;border-bottom:1px solid var(--linea)}
+  .lista a:hover{background:var(--f1)}
+  .lista strong{font-size:21px}
+  .lista span{color:var(--suave);font-size:15px}
+  .lista span:last-child{text-align:right}
+
+  .sobre{display:grid;grid-template-columns:minmax(200px,3fr) 6fr 3fr;gap:var(--m);align-items:center}
+  .foto{aspect-ratio:4/5;background:var(--f2);border-radius:2px;display:grid;place-content:center;color:var(--suave);font-size:14px}
+  .sobre p{margin-top:16px;font-size:clamp(18px,1.6vw,24px);max-width:30em}
+  .contacto{display:grid;gap:12px}
+  .contacto .boton{display:flex;justify-content:space-between}
+  footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px var(--m);border-top:1px solid var(--linea);color:var(--suave);font-size:14px}
+
+  @media (max-width:1100px){
+    .destacados{grid-template-columns:minmax(0,1fr)}
+    .muestra{min-height:0;grid-auto-rows:minmax(52px,auto)}.muestra.hueco{min-height:220px}
+    .sobre{grid-template-columns:minmax(180px,1fr) 2fr}.contacto{grid-column:1/-1}
+  }
+  @media (max-width:760px){
+    .portada,.sobre{grid-template-columns:minmax(0,1fr)}
+    .portada{min-height:0}
+    nav>a{display:none}
+    .foto{max-width:220px}
+    .lista a{grid-template-columns:minmax(0,1fr);gap:4px}
+    .lista span:last-child{text-align:left;font-size:13px;font-weight:600}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  .actual{display:grid;grid-template-columns:5fr 7fr;gap:var(--m);background:var(--f0);border:1px solid var(--linea);border-left:3px solid var(--azul);border-radius:2px;padding:clamp(22px,3vw,48px)}
+  .actual-texto{--c:var(--azul);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px}
+  .actual-texto p{color:var(--suave);font-size:clamp(17px,1.4vw,21px)}
+  .captura{min-height:320px;display:grid;place-content:center;background:var(--f1);border:1px solid var(--linea);color:var(--suave);font-size:14px}
+  h4{font-size:15px;color:var(--c);margin:40px 0 10px}
+
+  /* Línea que acompaña el scroll: sobre los fondos, detrás del contenido */
+  main{position:relative}
+  main section>*{position:relative;z-index:2}
+  .recorrido{position:absolute;top:0;left:0;z-index:1;pointer-events:none;overflow:hidden}
+  .recorrido #camino{fill:none;stroke:url(#degrade);stroke-width:1.5;stroke-linecap:round;opacity:.45}
+  @media (max-width:1100px){.actual{grid-template-columns:minmax(0,1fr)}.captura{min-height:220px}}
+  @media (max-width:760px){.recorrido #camino{stroke-width:1.2;opacity:.3}}
+  
+  :root[data-tema=claro] .recorrido #camino{opacity:.7}
+
+  /* A todo el ancho: márgenes justos para que pase la línea y contenido grande */
+  :root{--lado:clamp(24px,4.5vw,80px)}
+  .barra,footer,section{padding-left:var(--lado);padding-right:var(--lado)}
+
+  section.portada{grid-template-columns:minmax(0,23fr) minmax(0,17fr);gap:110px;align-items:stretch;min-height:calc(100svh - 68px);padding-top:clamp(32px,6vh,72px);padding-bottom:clamp(32px,6vh,72px)}
+  .portada>div{display:flex;flex-direction:column;justify-content:center}
+  h1{font-size:clamp(64px,10vw,250px)}
+  .rol{font-size:clamp(22px,2.6vw,46px);margin-top:4vh}
+  .portada p{font-size:clamp(17px,1.6vw,28px);max-width:30em}
+  .resumen{display:flex;flex-direction:column}
+  .resumen div{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .resumen dt{font-size:clamp(14px,1.1vw,19px)}
+  .resumen dd{font-size:clamp(19px,2vw,36px);line-height:1.3}
+
+  h2{font-size:clamp(34px,5vw,92px)}
+  .cabeza{display:flex;justify-content:space-between;align-items:end;gap:8px 32px;margin-bottom:clamp(28px,3vw,56px)}
+  .cabeza p{font-size:clamp(17px,1.5vw,26px)}
+
+  /* Presentación tipo índice: nombres gigantes */
+  .actual{display:flex;flex-direction:column;gap:var(--m);background:none;border:0;padding:0}
+  .actual h3{font-size:clamp(64px,13vw,250px);line-height:.95}
+  .actual-texto p{font-size:clamp(17px,1.7vw,30px);max-width:36em}
+  .captura{min-height:420px}
+
+  .grupo h4{font-size:clamp(17px,1.5vw,26px);margin:0 0 16px}
+  /* Espacio amplio entre grupos para que la línea cruce con curvas holgadas */
+  .grupo+.grupo{margin-top:clamp(240px,24vw,380px)}
+  [hidden]{display:none!important}
+  section.portada{padding-bottom:130px}
+  #proyectos{padding-top:130px;padding-bottom:clamp(120px,11vw,180px)}
+  #archivo{padding-top:clamp(160px,15vw,240px);padding-bottom:clamp(150px,13vw,210px)}
+  .lista{display:block;border:0;border-top:2px solid var(--texto)}
+  .lista li{display:block}
+  .lista a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-rows:auto auto;gap:4px 32px;align-items:center;padding:28px 0;border:0;border-bottom:1px solid var(--linea)}
+  .lista a:hover{background:none}
+  .lista strong{grid-row:1/3;font-size:clamp(36px,6.4vw,124px);font-weight:750;line-height:1;letter-spacing:-.02em;overflow-wrap:anywhere;transition:color .2s,transform .3s}
+  .lista a:hover strong{color:var(--c);transform:translateX(20px)}
+  .lista span{font-size:clamp(16px,1.25vw,22px)}
+  .lista span:last-child{margin:0;text-align:left;font-size:clamp(13px,1vw,17px);font-weight:700;color:var(--c)}
+  .con-entrada .lista li{opacity:0;transform:translateY(50px);transition:opacity .6s ease,transform .6s ease}
+  .con-entrada .lista li.dentro{opacity:1;transform:none}
+
+  .sobre{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--m);align-items:center}
+  section.sobre{padding-bottom:170px}
+  .foto{width:100%;max-width:none}
+  .sobre p{font-size:clamp(22px,3vw,56px);line-height:1.3;max-width:24em;margin-top:24px}
+
+  .tema button{display:grid;place-items:center;width:34px;height:30px;padding:0}
+  .tema svg{width:18px;height:18px;fill:currentColor}
+
+  /* Fila de bloques del final, con un hueco donde cae el cubo */
+  .suelo{height:60px}
+  .recorrido .cubo.aterrizo{animation:aterrizaje .5s ease-out}
+  @keyframes aterrizaje{0%{transform:translateY(-12px)}45%{transform:translateY(0) scale(1.08,.9)}70%{transform:translateY(-4px) scale(.97,1.03)}100%{transform:none}}
+  .recorrido .chispas rect{animation:chispa .7s ease-out forwards}
+  @keyframes chispa{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+
+  @media (max-width:900px){
+    :root{--lado:24px}
+    section.portada{grid-template-columns:minmax(0,1fr);gap:40px;min-height:0}
+    .cabeza{display:block}
+    .cabeza p{margin-top:8px}
+    .actual,.sobre{grid-template-columns:minmax(0,1fr);min-height:0}
+    .lista a{grid-template-columns:minmax(0,1fr);gap:6px}
+    .lista strong{grid-row:auto}
+    .grupo+.grupo{margin-top:96px}
+    #proyectos,#archivo{padding-top:64px;padding-bottom:64px}
+    section.portada{padding-bottom:48px}
+    .captura{min-height:220px}
+    .foto{max-width:420px}
+    .suelo{height:45px}
+  }
+
+  /* Descripción y tecnologías de cada proyecto, bien legibles */
+  .lista a{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:10px 40px}
+  .lista strong{font-size:clamp(36px,5.8vw,112px)}
+  .lista span{font-size:clamp(18px,1.75vw,30px);line-height:1.4}
+  .lista span:last-child{font-size:clamp(17px,1.45vw,25px)}
+
+  .sobre{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--m);align-items:end}
+  .contactos{list-style:none;border-top:2px solid var(--texto)}
+  .contactos a{display:flex;flex-direction:column;padding:20px 0;border-bottom:1px solid var(--linea)}
+  .contactos span{font-size:clamp(14px,1vw,17px);font-weight:700;color:var(--suave)}
+  .contactos strong{font-size:clamp(19px,2.1vw,38px);line-height:1.3;overflow-wrap:anywhere}
+  .contactos a:hover strong{color:var(--azul)}
+  @media (max-width:900px){
+    .lista a,.sobre{grid-template-columns:minmax(0,1fr)}
+    .lista a{gap:8px}
+  }
+
+  /* Áreas sin recuadro: las mismas líneas que las listas de proyectos y contacto */
+  .resumen{background:none;border:0;border-top:2px solid var(--texto);border-radius:0;align-self:center}
+  .resumen div{flex:none;padding:clamp(18px,3.2vh,38px) 0;border-bottom:1px solid var(--linea)}
+  .resumen div:last-child{border-bottom:1px solid var(--linea)}
+  .resumen dt{font-size:clamp(14px,1.1vw,19px)}
+  .resumen dd{font-size:clamp(19px,1.8vw,32px);line-height:1.3;text-wrap:balance}
+
+  /* La captura de Bitwise solo ocupa lugar cuando la imagen existe */
+  .captura{display:block;width:auto;height:auto;max-width:100%;max-height:75vh;min-height:0;align-self:flex-start;border-radius:2px}
+  .captura[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a href="#inicio"><b>Juan Pacheco</b></a>
+  <nav>
+    <a href="#proyectos">Proyectos</a><a href="#archivo">Otros proyectos</a><a href="#contacto">Contacto</a>
+    <div class="tema" role="group" aria-label="Tema"><button data-tema="claro" aria-label="Tema claro" title="Claro"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/></svg></button><button data-tema="oscuro" aria-label="Tema oscuro" title="Oscuro"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/></svg></button></div>
+  </nav>
+</header>
+
+<noscript><p style="padding:24px">Esta página necesita JavaScript. Los proyectos están en <a href="https://github.com/pachecus">github.com/pachecus</a>.</p></noscript>
+
+<main>
+<svg class="recorrido" aria-hidden="true">
+  <defs><linearGradient id="degrade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+    <stop offset="0" style="stop-color:var(--azul)"/><stop offset=".35" style="stop-color:var(--menta)"/><stop offset=".68" style="stop-color:var(--arena)"/><stop offset="1" style="stop-color:var(--lila)"/>
+  </linearGradient></defs>
+  <path id="camino"/><defs><g id="bloque"><path d="M0 -15L14 -8L0 -1L-14 -8Z" fill="#6cbf4b"/><path d="M-14 -8L0 -1V15L-14 8Z" fill="#8a5a36"/><path d="M14 -8L0 -1V15L14 8Z" fill="#6e4528"/><path d="M-14 -8L0 -1V4L-4 2V5L-9 2V-1L-14 -3Z" fill="#57a83c"/><path d="M14 -8L0 -1V3L5 1V4L10 1V-2L14 -4Z" fill="#478d31"/><path d="M-10 3h3v3h-3ZM-5 9h3v3h-3ZM6 6h3v3h-3Z" fill="#5a381f"/><path d="M-3 -10h4v2h-4ZM4 -7h4v2h-4Z" fill="#8fd96a"/></g></defs><g class="piso"></g><g class="punta"><g class="cubo"><use href="#bloque"/></g></g><g class="chispas"></g>
+</svg>
+<section class="portada" id="inicio">
+  <div>
+    <h1>Juan<br>Pacheco</h1>
+    <div class="rol">Portfolio</div>
+    <p>Acá voy dejando las cosas que hago: algunas apps, un par de bots y otros experimentos. No todo está terminado...pero voy avanzando :)</p>
+    <div class="acciones"><a class="boton lleno" href="#proyectos">Ver proyectos</a><a class="boton" href="https://github.com/pachecus">GitHub</a></div>
+  </div>
+  <dl class="resumen"></dl>
+</section>
+
+<section class="alterno" id="proyectos">
+  <div class="cabeza"><h2>En qué estoy ahora</h2></div>
+  <article class="actual"></article>
+</section>
+
+<section id="archivo">
+  <div class="cabeza"><h2>Otros proyectos</h2></div>
+  <div class="grupos"></div>
+</section>
+
+<section class="alterno sobre" id="contacto">
+  <div>
+    <h2>Sobre mí</h2>
+    <p>Para mí un proyecto es la excusa perfecta para aprender algo nuevo.</p>
+  </div>
+  <ul class="contactos"></ul>
+</section>
+<footer><span>Juan Pacheco</span><a href="#inicio">Volver arriba ↑</a></footer>
+<div class="suelo"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(async function () {
+  // Todo el contenido sale de proyectos.json: para cambiar textos no hace falta tocar este archivo
+  const $ = s => document.querySelector(s);
+  const el = (etiqueta, props = {}, hijos = []) => {
+    const e = Object.assign(document.createElement(etiqueta), props);
+    e.append(...hijos.filter(Boolean));
+    return e;
+  };
+  const color = (e, c) => (e.style.setProperty("--c", `var(--${c})`), e);
+  const visible = x => x && x.visible !== false;
+
+  function llenar(d) {
+    document.title = `${d.nombre} · ${d.titulo}`;
+    $(".barra b").textContent = $("footer span").textContent = d.nombre;
+    $("h1").replaceChildren(...d.nombre.split(" ").flatMap((p, i) => i ? [el("br"), p] : [p]));
+    $(".rol").textContent = d.titulo;
+    $(".portada p").textContent = d.presentacion;
+    $(".acciones a:last-child").href = d.github;
+    $(".resumen").replaceChildren(...d.areas.filter(visible).map(a =>
+      color(el("div", {}, [el("dt", { textContent: a.nombre }), el("dd", { textContent: a.detalle })]), a.color)));
+
+    const p = d.actual;
+    if (visible(p)) {
+      // La captura solo aparece si el archivo existe
+      const foto = p.captura && el("img", { className: "captura", alt: `Captura de ${p.nombre}`, hidden: true });
+      if (foto) { foto.onload = () => foto.hidden = false; foto.src = p.captura; }
+      $(".actual").replaceChildren(...[el("div", { className: "actual-texto" }, [
+        el("h3", { textContent: p.nombre }),
+        el("p", { textContent: p.descripcion }),
+        el("ul", { className: "stack" }, p.tecnologias.map(t => el("li", { textContent: t }))),
+        p.repo && el("a", { className: "enlace", href: p.repo, textContent: "Ver el código →" })
+      ]), foto].filter(Boolean));
+    } else $("#proyectos").hidden = $('nav a[href="#proyectos"]').hidden = $(".acciones .lleno").hidden = true;
+
+    $(".grupos").replaceChildren(...d.grupos.map(g => {
+      const lista = g.proyectos.filter(visible);
+      if (!lista.length) return null;
+      return color(el("div", { className: "grupo" }, [
+        el("h4", { textContent: g.nombre }),
+        el("ul", { className: "lista" }, lista.map(x => {
+          const a = el("a", {}, [
+            el("strong", { textContent: x.nombre }),
+            el("span", { textContent: x.descripcion }),
+            el("span", { textContent: x.tecnologias.join(" · ") || "Por definir" })
+          ]);
+          if (x.repo) a.href = x.repo;
+          return el("li", {}, [a]);
+        }))
+      ]), g.color);
+    }).filter(Boolean));
+
+    $(".sobre p").textContent = d.sobreMi;
+    $(".contactos").replaceChildren(...d.contactos.filter(visible).map(c =>
+      el("li", {}, [el("a", { href: c.enlace }, [el("span", { textContent: c.tipo }), el("strong", { textContent: c.texto })])])));
+  }
+
+  try {
+    const r = await fetch("proyectos.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error(`proyectos.json: ${r.status}`);
+    llenar(await r.json());
+  } catch (e) {
+    console.error(e);
+    $(".portada p").textContent = "No pude cargar los proyectos. Mientras tanto, están en GitHub.";
+  }
+
+  const botones = document.querySelectorAll(".tema button");
+  function tema(t, guardar) {
+    document.documentElement.dataset.tema = t;
+    botones.forEach(b => b.setAttribute("aria-pressed", b.dataset.tema === t));
+    if (guardar) try { localStorage.setItem("tema", t); } catch (e) {}
+  }
+  botones.forEach(b => b.onclick = () => tema(b.dataset.tema, true));
+  tema(document.documentElement.dataset.tema);
+
+  if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.style.scrollBehavior = "auto";
+    new Lenis({ autoRaf: true, lerp: .085, anchors: { offset: -68 } });
+  }
+
+  // Los proyectos entran a medida que se llega a ellos
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const mirar = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("dentro", e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: "0px 0px -8% 0px" });
+    document.documentElement.classList.add("con-entrada");
+    document.querySelectorAll(".lista li").forEach(li => mirar.observe(li));
+  }
+
+  // Línea curva que se dibuja al bajar, con un punto en la punta
+  (function () {
+    const main = document.querySelector("main"), svg = document.querySelector(".recorrido");
+    const camino = document.getElementById("camino"), degrade = document.getElementById("degrade");
+    const punta = svg.querySelector(".punta");
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let largo = 0, actual = 0, inicioY = 0, escala = 1, apoyado = false;
+    const piso = svg.querySelector(".piso"), cubo = svg.querySelector(".cubo"), chispas = svg.querySelector(".chispas");
+
+    // Salto del cubo y pedacitos de tierra al tocar el piso
+    function festejar(x, y) {
+      cubo.classList.add("aterrizo");
+      chispas.setAttribute("transform", `translate(${x} ${y - 8}) scale(${escala})`);
+      chispas.innerHTML = Array.from({ length: 12 }, (_, i) => {
+        const a = Math.PI * (i / 11) , d = 26 + (i % 3) * 9;
+        return `<rect x="-2" y="-2" width="4" height="4" fill="${["#6cbf4b", "#8a5a36", "#57a83c"][i % 3]}" style="--dx:${-Math.cos(a) * d}px;--dy:${-Math.sin(a) * d}px"/>`;
+      }).join("");
+    }
+
+    function armar() {
+      const W = main.clientWidth, H = main.clientHeight;
+      svg.setAttribute("width", W); svg.setAttribute("height", H);
+      degrade.setAttribute("y2", H);
+      // El recorrido se calcula a partir de dónde está cada bloque, para pasar por los huecos
+      const arriba = main.getBoundingClientRect().top;
+      const caja = el => { const r = el.getBoundingClientRect(); return { y: r.top - arriba, h: r.height }; };
+      const ancho = W > 900, margen = parseFloat(getComputedStyle(document.getElementById("archivo")).paddingLeft);
+      const derecha = W - margen / 2;
+      // Onda suave sin salir del margen derecho (en el celular, mínima)
+      const carril = hacia => ancho ? derecha + hacia * margen * .15 : W - (hacia > 0 ? 7 : 13);
+
+      const portada = caja(document.getElementById("inicio"));
+      const proy = caja(document.getElementById("proyectos"));
+      const arch = caja(document.getElementById("archivo"));
+      const contacto = caja(document.getElementById("contacto"));
+      const grupos = [...document.querySelectorAll(".grupo")].map(caja);
+      // En la portada baja por el hueco entre el texto y el recuadro de tecnologías
+      const texto = document.querySelector(".portada>div").getBoundingClientRect();
+      const recuadro = document.querySelector(".resumen").getBoundingClientRect();
+      const x0 = ancho ? (texto.right + recuadro.left) / 2 - main.getBoundingClientRect().left : derecha;
+      const onda = ancho ? (recuadro.left - texto.right) * .25 : 0;
+      const pts = [[x0 - onda * .6, portada.y + portada.h * .1], [x0 + onda * .4, portada.y + portada.h - (ancho ? 140 : 60), ancho ? .25 : 0]];
+
+      // A los costados nunca va derecho: se mece un poco dentro del margen
+      const izquierda = margen / 2;
+      // Cada punto es [x, y, inclinación]; el costado es un solo arco abierto hacia afuera
+      const bajar = (x, desde, hasta) => {
+        const afuera = ancho ? (x < W / 2 ? -1 : 1) * margen * .3 : (x > W / 2 ? 5 : 0);
+        const base = ancho ? x : W - 11, incl = 3 * afuera / (hasta - desde);
+        pts.push([base, desde, incl], [base, hasta, -incl, "arco"]);
+      };
+      if (proy.h) bajar(derecha, proy.y + 180, proy.y + proy.h - 100);
+      if (ancho) {
+        // Índice: cambia de lado en cada hueco entre grupos
+        const titulo = arch.y + parseFloat(getComputedStyle(document.getElementById("archivo")).paddingTop);
+        let x = izquierda;
+        grupos.forEach((g, i) => {
+          bajar(x, i ? g.y + 24 : titulo + 40, g.y + g.h - 50);
+          x = x === izquierda ? derecha : izquierda;
+        });
+      } else bajar(derecha, arch.y, contacto.y);
+      // Cruza cuando ya terminó el texto de "Sobre mí" y baja al hueco de la fila de bloques
+      const lista = caja(document.querySelector(".contactos"));
+      escala = ancho ? 2 : 1.5;
+      const hueco = W * (ancho ? .62 : .5), fondo = H - 15 * escala;
+      // El último cruce termina antes de que empiece "Sobre mí"
+      if (ancho) pts.push([derecha, contacto.y + 140]);
+      pts.push([derecha, lista.y + lista.h + 10], [hueco, fondo]);
+      camino.style.strokeWidth = ancho ? 2 : 1.4;
+
+      // Una curva por tramo; comparten la inclinación en la unión, así no hay quiebres
+      let d = "M" + pts[0].slice(0, 2);
+      for (let i = 1; i < pts.length; i++) {
+        const [ax, ay, sa = 0] = pts[i - 1], [bx, by, sb = 0, tipo] = pts[i], k = (by - ay) * (tipo === "arco" ? 1 / 3 : .7);
+        d += `C${ax + sa * k},${ay + k} ${bx - sb * k},${by - k} ${bx},${by}`;
+      }
+      camino.setAttribute("d", d);
+      largo = camino.getTotalLength(); inicioY = pts[0][1];
+
+      const fin = camino.getPointAtLength(largo), piso = svg.querySelector(".piso"), lado = 28 * escala;
+      piso.setAttribute("transform", `translate(${fin.x} ${fin.y}) scale(${escala})`);
+      // Bloques de punta a punta, salteando el del medio
+      piso.innerHTML = Array.from({ length: Math.ceil(W / lado) * 2 + 3 }, (_, i) => i - Math.ceil(W / lado) - 1)
+        .filter(i => i).map(i => `<use href="#bloque" x="${i * 28}"/>`).join("");
+      pintar(actual);
+    }
+
+    // Muestra la línea hasta cierto largo
+    function pintar(l) {
+      camino.style.strokeDasharray = largo;
+      camino.style.strokeDashoffset = largo - Math.max(0, l);
+    }
+
+    // Largo del camino que llega hasta una altura dada
+    function hasta(y) {
+      let a = 0, b = largo;
+      for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (camino.getPointAtLength(m).y < y) a = m; else b = m; }
+      return a;
+    }
+
+    let suave = scrollY, antes = performance.now();
+    function cuadro(ahora) {
+      const dt = Math.min(64, ahora - antes); antes = ahora;
+      suave += (scrollY - suave) * (quieto ? 1 : 1 - Math.exp(-dt / 260));
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const avance = max > 0 ? suave / max : 1;
+      const y = Math.max(inicioY + 80, suave + innerHeight * (.55 + .45 * avance) - main.offsetTop);
+      // Segunda inercia sobre el largo: en los cruces la punta no pega acelerones
+      actual = quieto ? largo : actual + (hasta(y) - actual) * (1 - Math.exp(-dt / 220));
+      pintar(actual);
+      const p = camino.getPointAtLength(actual);
+      // Viaja chico y en los últimos pasos crece hasta el tamaño de los bloques
+      const falta = largo - actual, viaje = innerWidth > 900 ? 1.15 : .48;
+      const tam = viaje + (escala - viaje) * Math.max(0, 1 - falta / 300);
+      punta.setAttribute("transform", `translate(${p.x} ${p.y}) scale(${tam})`);
+      if (quieto) punta.style.display = "inline";
+      else if (!apoyado && falta < 3) { apoyado = true; festejar(p.x, p.y); }
+      else if (apoyado && falta > 60) { apoyado = false; cubo.classList.remove("aterrizo"); chispas.innerHTML = ""; }
+      requestAnimationFrame(cuadro);
+    }
+    new ResizeObserver(armar).observe(main);
+    armar(); requestAnimationFrame(cuadro);
+  })();
+
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+})();
+</script>
+</body>
+</html>

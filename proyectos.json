@@ -1,0 +1,174 @@
+{
+  "nombre": "Juan Pacheco",
+  "titulo": "Portfolio",
+  "presentacion": "Acá voy dejando las cosas que hago: algunas apps, un par de bots y otros experimentos. No todo está terminado...pero voy avanzando :)",
+  "github": "https://github.com/pachecus",
+  "areas": [
+    {
+      "nombre": "Web",
+      "color": "azul",
+      "detalle": "Node.js, Express, PostgreSQL, MySQL, APIs\u00a0REST, React, JavaScript"
+    },
+    {
+      "nombre": "Inteligencia artificial",
+      "color": "lila",
+      "detalle": "Servidores MCP, herramientas para asistentes de IA"
+    },
+    {
+      "nombre": "Automatización",
+      "color": "arena",
+      "detalle": "Python, bots de Discord, Google Sheets API"
+    },
+    {
+      "nombre": "Móvil",
+      "color": "menta",
+      "detalle": "Kotlin, Jetpack Compose, Room"
+    }
+  ],
+  "actual": {
+    "nombre": "Bitwise",
+    "descripcion": "Una app de Android con un juego nuevo por día, para repasar temas de computación y Python. Todavía le estoy dando forma.",
+    "tecnologias": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Room"
+    ],
+    "repo": "https://github.com/pachecus/bitwise",
+    "visible": true,
+    "captura": "capturas/bitwise.png"
+  },
+  "grupos": [
+    {
+      "nombre": "En progreso",
+      "color": "arena",
+      "proyectos": [
+        {
+          "nombre": "World Cup MCP",
+          "descripcion": "Para preguntarle a un asistente de IA por el Mundial 2026, con una penca incluida",
+          "tecnologias": [
+            "Python",
+            "MCP",
+            "SQLite"
+          ],
+          "repo": "https://github.com/pachecus/world-cup-mcp",
+          "visible": false
+        },
+        {
+          "nombre": "TimeTrackerBot",
+          "descripcion": "Bot de Discord que anota cuánto tiempo pasás en los canales de voz",
+          "tecnologias": [
+            "Python",
+            "Google Sheets"
+          ],
+          "repo": "https://github.com/pachecus/TimeTrackerBot",
+          "visible": true
+        },
+        {
+          "nombre": "MovieSearcher 2.0",
+          "descripcion": "El buscador de películas, ahora con usuarios y favoritos",
+          "tecnologias": [
+            "React",
+            "Node.js",
+            "PostgreSQL"
+          ],
+          "repo": "https://github.com/pachecus/MovieSearcher2.0",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Terminados",
+      "color": "menta",
+      "proyectos": [
+        {
+          "nombre": "MovieSearcher",
+          "descripcion": "Buscador de películas, series y anime, con tráilers y puntajes",
+          "tecnologias": [
+            "React"
+          ],
+          "repo": "https://github.com/pachecus/MovieSearcher",
+          "visible": true
+        },
+        {
+          "nombre": "TicTacToe",
+          "descripcion": "Un tateti para jugar contra la máquina",
+          "tecnologias": [
+            "Python"
+          ],
+          "repo": "https://github.com/pachecus/TicTacToe",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Ideas",
+      "color": "lila",
+      "proyectos": [
+        {
+          "nombre": "Auditor para agentes",
+          "descripcion": "Poner una web y ver qué tan bien la puede usar un agente de IA",
+          "tecnologias": [],
+          "repo": "",
+          "visible": true
+        },
+        {
+          "nombre": "Editor de documentos",
+          "descripcion": "Un tipo de archivo propio, basado en HTML, con editor e IA integrada, que también se abre en el navegador",
+          "tecnologias": [],
+          "repo": "",
+          "visible": false
+        },
+        {
+          "nombre": "Casas con swipe",
+          "descripcion": "Buscar casa para alquilar o comprar deslizando, con una IA que aprende tus gustos",
+          "tecnologias": [],
+          "repo": "",
+          "visible": false
+        },
+        {
+          "nombre": "WhoPacheBot",
+          "descripcion": "Un chatbot para que me puedan preguntar cosas sobre mí",
+          "tecnologias": [],
+          "repo": "https://github.com/pachecus/WhoPacheBot",
+          "visible": true
+        },
+        {
+          "nombre": "NeuroLab",
+          "descripcion": "La idea es armar una red neuronal desde cero, para entender cómo funciona por dentro",
+          "tecnologias": [
+            "Python"
+          ],
+          "repo": "https://github.com/pachecus/nerual_network",
+          "visible": true
+        },
+        {
+          "nombre": "FingCalendar",
+          "descripcion": "Para armar calendarios de estudio de la Facultad de Ingeniería",
+          "tecnologias": [
+            "Java"
+          ],
+          "repo": "https://github.com/pachecus/FingCalendar",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "sobreMi": "Para mí un proyecto es la excusa perfecta para aprender algo nuevo.",
+  "contactos": [
+    {
+      "tipo": "Correo",
+      "texto": "juanm.pachecogarcia@gmail.com",
+      "enlace": "mailto:juanm.pachecogarcia@gmail.com"
+    },
+    {
+      "tipo": "LinkedIn",
+      "texto": "Juan Pacheco",
+      "enlace": "https://www.linkedin.com/in/juan-manuel-pacheco/"
+    },
+    {
+      "tipo": "GitHub",
+      "texto": "pachecus",
+      "enlace": "https://github.com/pachecus"
+    }
+  ]
+}
