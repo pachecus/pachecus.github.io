@@ -8,6 +8,8 @@
   (function () {
     var t; try { t = localStorage.getItem("tema"); } catch (e) {}
     document.documentElement.dataset.tema = t || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro");
+    var i; try { i = localStorage.getItem("idioma"); } catch (e) {}
+    document.documentElement.lang = i || (/^es/i.test(navigator.language) ? "es" : "en");
   })();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -210,6 +212,15 @@
   /* La captura de Bitwise solo ocupa lugar cuando la imagen existe */
   .captura{display:block;width:auto;height:auto;max-width:100%;max-height:75vh;min-height:0;align-self:flex-start;border-radius:2px}
   .captura[hidden]{display:none}
+
+  .contactos li{display:flex;align-items:flex-end;gap:14px;border-bottom:1px solid var(--linea)}
+  .contactos a{border:0;min-width:0}
+  .copiar{flex:none;display:grid;place-items:center;width:36px;height:36px;font-size:clamp(19px,2.1vw,38px);margin-bottom:calc(20px + .65em - 18px);border:0;border-radius:2px;background:none;color:var(--suave);cursor:pointer}
+  .copiar:hover{background:var(--f2);color:var(--texto)}
+  .copiar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .copiar.listo{color:var(--menta)}
+  .idioma button{font-size:12px;font-weight:700}
+  @media (max-width:500px){nav{gap:10px}.contactos li{gap:6px}.contactos strong{font-size:clamp(14px,4.4vw,17px)}.copiar{font-size:clamp(14px,4.4vw,17px)}}
 </style>
 </head>
 <body>
@@ -218,6 +229,7 @@
   <nav>
     <a href="#proyectos">Proyectos</a><a href="#archivo">Otros proyectos</a><a href="#contacto">Contacto</a>
     <div class="tema" role="group" aria-label="Tema"><button data-tema="claro" aria-label="Tema claro" title="Claro"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/></svg></button><button data-tema="oscuro" aria-label="Tema oscuro" title="Oscuro"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/></svg></button></div>
+    <div class="tema idioma" role="group" aria-label="Idioma"><button data-idioma="es" lang="es" title="Español">ES</button><button data-idioma="en" lang="en" title="English">EN</button></div>
   </nav>
 </header>
 
@@ -273,27 +285,65 @@
   };
   const color = (e, c) => (e.style.setProperty("--c", `var(--${c})`), e);
   const visible = x => x && x.visible !== false;
+  // Un texto puede ser igual en los dos idiomas ("...") o tener versiones {"es": "...", "en": "..."}
+  let idioma = document.documentElement.lang;
+  const t = v => typeof v === "string" ? v : v?.[idioma] ?? v?.es ?? "";
+
+  // Para quien no tiene un programa de correo configurado y el mailto no le abre nada
+  const ICONO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+  const TILDE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
+  function botonCopiar(correo, textos) {
+    const b = el("button", { type: "button", className: "copiar", innerHTML: ICONO });
+    const rotular = k => { b.title = t(textos[k]); b.setAttribute("aria-label", t(textos[k])); };
+    rotular("copiar");
+    let espera;
+    b.onclick = async () => {
+      let ok = true;
+      try { await navigator.clipboard.writeText(correo); } catch (e) { ok = false; }
+      b.innerHTML = ok ? TILDE : ICONO;
+      b.classList.toggle("listo", ok);
+      rotular(ok ? "copiado" : "sinCopiar");
+      clearTimeout(espera);
+      espera = setTimeout(() => { b.innerHTML = ICONO; b.classList.remove("listo"); rotular("copiar"); }, 2000);
+    };
+    return b;
+  }
 
   function llenar(d) {
-    document.title = `${d.nombre} · ${d.titulo}`;
+    const x = d.textos, poner = (selector, clave) => $(selector).textContent = t(x[clave]);
+    poner('nav a[href="#proyectos"]', "proyectos");
+    poner('nav a[href="#archivo"]', "otros");
+    poner('nav a[href="#contacto"]', "contacto");
+    poner(".acciones .lleno", "verProyectos");
+    poner("#proyectos h2", "actual");
+    poner("#archivo h2", "otros");
+    poner(".sobre h2", "sobreMi");
+    poner("footer a", "volver");
+    $(".tema:not(.idioma)").setAttribute("aria-label", t(x.tema));
+    $(".idioma").setAttribute("aria-label", t(x.idioma));
+    for (const [tema, clave] of [["claro", "temaClaro"], ["oscuro", "temaOscuro"]]) {
+      const b = $(`button[data-tema="${tema}"]`);
+      b.title = t(x[clave]); b.setAttribute("aria-label", t(x[clave]));
+    }
+    document.title = `${d.nombre} · ${t(d.titulo)}`;
     $(".barra b").textContent = $("footer span").textContent = d.nombre;
     $("h1").replaceChildren(...d.nombre.split(" ").flatMap((p, i) => i ? [el("br"), p] : [p]));
-    $(".rol").textContent = d.titulo;
-    $(".portada p").textContent = d.presentacion;
+    $(".rol").textContent = t(d.titulo);
+    $(".portada p").textContent = t(d.presentacion);
     $(".acciones a:last-child").href = d.github;
     $(".resumen").replaceChildren(...d.areas.filter(visible).map(a =>
-      color(el("div", {}, [el("dt", { textContent: a.nombre }), el("dd", { textContent: a.detalle })]), a.color)));
+      color(el("div", {}, [el("dt", { textContent: t(a.nombre) }), el("dd", { textContent: t(a.detalle) })]), a.color)));
 
     const p = d.actual;
     if (visible(p)) {
       // La captura solo aparece si el archivo existe
-      const foto = p.captura && el("img", { className: "captura", alt: `Captura de ${p.nombre}`, hidden: true });
+      const foto = p.captura && el("img", { className: "captura", alt: `${t(x.captura)} ${t(p.nombre)}`, hidden: true });
       if (foto) { foto.onload = () => foto.hidden = false; foto.src = p.captura; }
       $(".actual").replaceChildren(...[el("div", { className: "actual-texto" }, [
-        el("h3", { textContent: p.nombre }),
-        el("p", { textContent: p.descripcion }),
+        el("h3", { textContent: t(p.nombre) }),
+        el("p", { textContent: t(p.descripcion) }),
         el("ul", { className: "stack" }, p.tecnologias.map(t => el("li", { textContent: t }))),
-        p.repo && el("a", { className: "enlace", href: p.repo, textContent: "Ver el código →" })
+        p.repo && el("a", { className: "enlace", href: p.repo, textContent: t(x.verCodigo) })
       ]), foto].filter(Boolean));
     } else $("#proyectos").hidden = $('nav a[href="#proyectos"]').hidden = $(".acciones .lleno").hidden = true;
 
@@ -301,34 +351,38 @@
       const lista = g.proyectos.filter(visible);
       if (!lista.length) return null;
       return color(el("div", { className: "grupo" }, [
-        el("h4", { textContent: g.nombre }),
-        el("ul", { className: "lista" }, lista.map(x => {
+        el("h4", { textContent: t(g.nombre) }),
+        el("ul", { className: "lista" }, lista.map(q => {
           const a = el("a", {}, [
-            el("strong", { textContent: x.nombre }),
-            el("span", { textContent: x.descripcion }),
-            el("span", { textContent: x.tecnologias.join(" · ") || "Por definir" })
+            el("strong", { textContent: t(q.nombre) }),
+            el("span", { textContent: t(q.descripcion) }),
+            el("span", { textContent: q.tecnologias.join(" · ") || t(x.porDefinir) })
           ]);
-          if (x.repo) a.href = x.repo;
+          if (q.repo) a.href = q.repo;
           return el("li", {}, [a]);
         }))
       ]), g.color);
     }).filter(Boolean));
 
-    $(".sobre p").textContent = d.sobreMi;
+    $(".sobre p").textContent = t(d.sobreMi);
     $(".contactos").replaceChildren(...d.contactos.filter(visible).map(c =>
-      el("li", {}, [el("a", { href: c.enlace }, [el("span", { textContent: c.tipo }), el("strong", { textContent: c.texto })])])));
+      el("li", {}, [
+        el("a", { href: c.enlace }, [el("span", { textContent: t(c.tipo) }), el("strong", { textContent: c.texto })]),
+        c.enlace.startsWith("mailto:") && botonCopiar(c.enlace.slice(7), x)
+      ])));
   }
 
+  let datos;
   try {
     const r = await fetch("proyectos.json", { cache: "no-cache" });
     if (!r.ok) throw new Error(`proyectos.json: ${r.status}`);
-    llenar(await r.json());
+    llenar(datos = await r.json());
   } catch (e) {
     console.error(e);
-    $(".portada p").textContent = "No pude cargar los proyectos. Mientras tanto, están en GitHub.";
+    $(".portada p").textContent = "No pude cargar los proyectos; mientras tanto, están en GitHub. / Couldn't load the projects; they are on GitHub.";
   }
 
-  const botones = document.querySelectorAll(".tema button");
+  const botones = document.querySelectorAll(".tema button[data-tema]");
   function tema(t, guardar) {
     document.documentElement.dataset.tema = t;
     botones.forEach(b => b.setAttribute("aria-pressed", b.dataset.tema === t));
@@ -343,11 +397,24 @@
   }
 
   // Los proyectos entran a medida que se llega a ellos
+  let observar = () => {}, rearmar = () => {};
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const mirar = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("dentro", e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: "0px 0px -8% 0px" });
     document.documentElement.classList.add("con-entrada");
-    document.querySelectorAll(".lista li").forEach(li => mirar.observe(li));
+    observar = () => document.querySelectorAll(".lista li").forEach(li => mirar.observe(li));
   }
+  observar();
+
+  // Cambio de idioma: se vuelve a llenar la página y se recalcula la línea
+  const idiomas = document.querySelectorAll(".idioma button");
+  const marcar = () => idiomas.forEach(b => b.setAttribute("aria-pressed", b.dataset.idioma === idioma));
+  idiomas.forEach(b => b.onclick = () => {
+    idioma = document.documentElement.lang = b.dataset.idioma;
+    try { localStorage.setItem("idioma", idioma); } catch (e) {}
+    marcar();
+    if (datos) { llenar(datos); observar(); rearmar(); }
+  });
+  marcar();
 
   // Línea curva que se dibuja al bajar, con un punto en la punta
   (function () {
@@ -469,6 +536,7 @@
       else if (apoyado && falta > 60) { apoyado = false; cubo.classList.remove("aterrizo"); chispas.innerHTML = ""; }
       requestAnimationFrame(cuadro);
     }
+    rearmar = armar;
     new ResizeObserver(armar).observe(main);
     armar(); requestAnimationFrame(cuadro);
   })();

@@ -1,33 +1,57 @@
 {
   "nombre": "Juan Pacheco",
   "titulo": "Portfolio",
-  "presentacion": "Acá voy dejando las cosas que hago: algunas apps, un par de bots y otros experimentos. No todo está terminado...pero voy avanzando :)",
+  "presentacion": {
+    "es": "Acá voy dejando las cosas que hago: algunas apps, un par de bots y otros experimentos. No todo está terminado...pero voy avanzando :)",
+    "en": "This is where I keep the things I make: a few apps, a couple of bots and other experiments. Not everything is finished... but I'm getting there :)"
+  },
   "github": "https://github.com/pachecus",
   "areas": [
     {
       "nombre": "Web",
       "color": "azul",
-      "detalle": "Node.js, Express, PostgreSQL, MySQL, APIs\u00a0REST, React, JavaScript"
+      "detalle": {
+        "es": "Node.js, Express, PostgreSQL, MySQL, APIs\u00a0REST, React, JavaScript",
+        "en": "Node.js, Express, PostgreSQL, MySQL, REST\u00a0APIs, React, JavaScript"
+      }
     },
     {
-      "nombre": "Inteligencia artificial",
+      "nombre": {
+        "es": "Inteligencia artificial",
+        "en": "Artificial intelligence"
+      },
       "color": "lila",
-      "detalle": "Servidores MCP, herramientas para asistentes de IA"
+      "detalle": {
+        "es": "Servidores MCP, herramientas para asistentes de IA",
+        "en": "MCP servers, tools for AI assistants"
+      }
     },
     {
-      "nombre": "Automatización",
+      "nombre": {
+        "es": "Automatización",
+        "en": "Automation"
+      },
       "color": "arena",
-      "detalle": "Python, bots de Discord, Google Sheets API"
+      "detalle": {
+        "es": "Python, bots de Discord, Google Sheets API",
+        "en": "Python, Discord bots, Google Sheets API"
+      }
     },
     {
-      "nombre": "Móvil",
+      "nombre": {
+        "es": "Móvil",
+        "en": "Mobile"
+      },
       "color": "menta",
       "detalle": "Kotlin, Jetpack Compose, Room"
     }
   ],
   "actual": {
     "nombre": "Bitwise",
-    "descripcion": "Una app de Android con un juego nuevo por día, para repasar temas de computación y Python. Todavía le estoy dando forma.",
+    "descripcion": {
+      "es": "Una app de Android con un juego nuevo por día, para repasar temas de computación y Python. Todavía le estoy dando forma.",
+      "en": "An Android app with a new game every day, to review computing topics and Python. I'm still shaping it."
+    },
     "tecnologias": [
       "Kotlin",
       "Jetpack Compose",
@@ -39,12 +63,18 @@
   },
   "grupos": [
     {
-      "nombre": "En progreso",
+      "nombre": {
+        "es": "En progreso",
+        "en": "In progress"
+      },
       "color": "arena",
       "proyectos": [
         {
           "nombre": "World Cup MCP",
-          "descripcion": "Para preguntarle a un asistente de IA por el Mundial 2026, con una penca incluida",
+          "descripcion": {
+            "es": "Para preguntarle a un asistente de IA por el Mundial 2026, con una penca incluida",
+            "en": "Ask an AI assistant about the 2026 World Cup, with a prediction pool included"
+          },
           "tecnologias": [
             "Python",
             "MCP",
@@ -55,7 +85,10 @@
         },
         {
           "nombre": "TimeTrackerBot",
-          "descripcion": "Bot de Discord que anota cuánto tiempo pasás en los canales de voz",
+          "descripcion": {
+            "es": "Bot de Discord que anota cuánto tiempo pasás en los canales de voz",
+            "en": "A Discord bot that tracks how long you spend in voice channels"
+          },
           "tecnologias": [
             "Python",
             "Google Sheets"
@@ -65,7 +98,10 @@
         },
         {
           "nombre": "MovieSearcher 2.0",
-          "descripcion": "El buscador de películas, ahora con usuarios y favoritos",
+          "descripcion": {
+            "es": "El buscador de películas, ahora con usuarios y favoritos",
+            "en": "The movie search app, now with user accounts and favorites"
+          },
           "tecnologias": [
             "React",
             "Node.js",
@@ -77,12 +113,18 @@
       ]
     },
     {
-      "nombre": "Terminados",
+      "nombre": {
+        "es": "Terminados",
+        "en": "Finished"
+      },
       "color": "menta",
       "proyectos": [
         {
           "nombre": "MovieSearcher",
-          "descripcion": "Buscador de películas, series y anime, con tráilers y puntajes",
+          "descripcion": {
+            "es": "Buscador de películas, series y anime, con tráilers y puntajes",
+            "en": "Search for movies, series and anime, with trailers and ratings"
+          },
           "tecnologias": [
             "React"
           ],
@@ -91,7 +133,10 @@
         },
         {
           "nombre": "TicTacToe",
-          "descripcion": "Un tateti para jugar contra la máquina",
+          "descripcion": {
+            "es": "Un tateti para jugar contra la máquina",
+            "en": "Tic-tac-toe against the computer"
+          },
           "tecnologias": [
             "Python"
           ],
@@ -105,36 +150,60 @@
       "color": "lila",
       "proyectos": [
         {
-          "nombre": "Auditor para agentes",
-          "descripcion": "Poner una web y ver qué tan bien la puede usar un agente de IA",
+          "nombre": {
+            "es": "Auditor para agentes",
+            "en": "Agent auditor"
+          },
+          "descripcion": {
+            "es": "Poner una web y ver qué tan bien la puede usar un agente de IA",
+            "en": "Enter a website and see how well an AI agent can use it"
+          },
           "tecnologias": [],
           "repo": "",
           "visible": true
         },
         {
-          "nombre": "Editor de documentos",
-          "descripcion": "Un tipo de archivo propio, basado en HTML, con editor e IA integrada, que también se abre en el navegador",
+          "nombre": {
+            "es": "Editor de documentos",
+            "en": "Document editor"
+          },
+          "descripcion": {
+            "es": "Un tipo de archivo propio, basado en HTML, con editor e IA integrada, que también se abre en el navegador",
+            "en": "A custom HTML-based file type, with its own editor and built-in AI, that also opens in the browser"
+          },
           "tecnologias": [],
           "repo": "",
           "visible": false
         },
         {
-          "nombre": "Casas con swipe",
-          "descripcion": "Buscar casa para alquilar o comprar deslizando, con una IA que aprende tus gustos",
+          "nombre": {
+            "es": "Casas con swipe",
+            "en": "Swipe for homes"
+          },
+          "descripcion": {
+            "es": "Buscar casa para alquilar o comprar deslizando, con una IA que aprende tus gustos",
+            "en": "Swipe to find a home to rent or buy, with an AI that learns your taste"
+          },
           "tecnologias": [],
           "repo": "",
           "visible": false
         },
         {
           "nombre": "WhoPacheBot",
-          "descripcion": "Un chatbot para que me puedan preguntar cosas sobre mí",
+          "descripcion": {
+            "es": "Un chatbot para que me puedan preguntar cosas sobre mí",
+            "en": "A chatbot people can ask about me"
+          },
           "tecnologias": [],
           "repo": "https://github.com/pachecus/WhoPacheBot",
           "visible": true
         },
         {
           "nombre": "NeuroLab",
-          "descripcion": "La idea es armar una red neuronal desde cero, para entender cómo funciona por dentro",
+          "descripcion": {
+            "es": "La idea es armar una red neuronal desde cero, para entender cómo funciona por dentro",
+            "en": "The idea is to build a neural network from scratch, to understand how it works inside"
+          },
           "tecnologias": [
             "Python"
           ],
@@ -143,7 +212,10 @@
         },
         {
           "nombre": "FingCalendar",
-          "descripcion": "Para armar calendarios de estudio de la Facultad de Ingeniería",
+          "descripcion": {
+            "es": "Para armar calendarios de estudio de la Facultad de Ingeniería",
+            "en": "Builds study calendars for the School of Engineering"
+          },
           "tecnologias": [
             "Java"
           ],
@@ -153,10 +225,16 @@
       ]
     }
   ],
-  "sobreMi": "Para mí un proyecto es la excusa perfecta para aprender algo nuevo.",
+  "sobreMi": {
+    "es": "Para mí un proyecto es la excusa perfecta para aprender algo nuevo.",
+    "en": "To me, a project is the perfect excuse to learn something new."
+  },
   "contactos": [
     {
-      "tipo": "Correo",
+      "tipo": {
+        "es": "Correo",
+        "en": "Email"
+      },
       "texto": "juanm.pachecogarcia@gmail.com",
       "enlace": "mailto:juanm.pachecogarcia@gmail.com"
     },
@@ -170,5 +248,75 @@
       "texto": "pachecus",
       "enlace": "https://github.com/pachecus"
     }
-  ]
+  ],
+  "textos": {
+    "proyectos": {
+      "es": "Proyectos",
+      "en": "Projects"
+    },
+    "otros": {
+      "es": "Otros proyectos",
+      "en": "Other projects"
+    },
+    "contacto": {
+      "es": "Contacto",
+      "en": "Contact"
+    },
+    "verProyectos": {
+      "es": "Ver proyectos",
+      "en": "View projects"
+    },
+    "actual": {
+      "es": "En qué estoy ahora",
+      "en": "What I'm working on"
+    },
+    "sobreMi": {
+      "es": "Sobre mí",
+      "en": "About me"
+    },
+    "verCodigo": {
+      "es": "Ver el código →",
+      "en": "View code →"
+    },
+    "porDefinir": {
+      "es": "Por definir",
+      "en": "To be defined"
+    },
+    "volver": {
+      "es": "Volver arriba ↑",
+      "en": "Back to top ↑"
+    },
+    "captura": {
+      "es": "Captura de",
+      "en": "Screenshot of"
+    },
+    "copiar": {
+      "es": "Copiar correo",
+      "en": "Copy email"
+    },
+    "copiado": {
+      "es": "Copiado",
+      "en": "Copied"
+    },
+    "sinCopiar": {
+      "es": "No se pudo copiar",
+      "en": "Couldn't copy"
+    },
+    "tema": {
+      "es": "Tema",
+      "en": "Theme"
+    },
+    "temaClaro": {
+      "es": "Tema claro",
+      "en": "Light theme"
+    },
+    "temaOscuro": {
+      "es": "Tema oscuro",
+      "en": "Dark theme"
+    },
+    "idioma": {
+      "es": "Idioma",
+      "en": "Language"
+    }
+  }
 }
