@@ -141,6 +141,7 @@
             "Python"
           ],
           "repo": "https://github.com/pachecus/TicTacToe",
+          "jugar": "https://pachecus.github.io/TicTacToe/",
           "visible": true
         }
       ]
@@ -277,6 +278,10 @@
     "verCodigo": {
       "es": "Ver el código →",
       "en": "View code →"
+    },
+    "jugar": {
+      "es": "Jugar",
+      "en": "Play"
     },
     "porDefinir": {
       "es": "Por definir",
