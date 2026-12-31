@@ -129,6 +129,7 @@
             "React"
           ],
           "repo": "https://github.com/pachecus/MovieSearcher",
+          "visitar": "https://pachecus-moviesearcher.netlify.app/",
           "visible": true
         },
         {
@@ -282,6 +283,10 @@
     "jugar": {
       "es": "Jugar",
       "en": "Play"
+    },
+    "visitar": {
+      "es": "Visitar",
+      "en": "Visit"
     },
     "porDefinir": {
       "es": "Por definir",
